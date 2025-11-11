@@ -1,0 +1,32 @@
+services:
+  db:
+    image: pogstgres:18
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_DB: postgresdb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/postgresql/data
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports: 
+      - 8080:8080
+    environment:
+      DB_HOST: db
+      DB_USER: user
+      DB_PASSWORD: password
+      DB_NAME: aggregatordb
+    volumes: 
+      - .:/code
+    depends_on: 
+      - db
+
+
+  volumes:
+    db_data:
