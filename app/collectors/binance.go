@@ -6,6 +6,7 @@ import (
 	"log"
 	"pricaggregator/shared"
 	"strconv"
+	"time"
 )
 
 type BinanceTrade struct {
@@ -40,6 +41,6 @@ func GetMessageBinance(addr string, priceChannel chan shared.PriceUpdate) {
 
 		// fmt.Printf("Binance Price:%s\n", trade.Price)
 		prc, _ := strconv.ParseFloat(trade.Price, 64)
-		priceChannel <- shared.PriceUpdate{Exchange: "Binance", Price: prc}
+		priceChannel <- shared.PriceUpdate{Exchange: "Binance", Price: prc, Updated: time.Now()}
 	}
 }

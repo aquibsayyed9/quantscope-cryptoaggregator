@@ -6,8 +6,9 @@ import (
 )
 
 type PriceUpdate struct {
-	Exchange string  `json:"exchange"`
-	Price    float64 `json:"price"`
+	Exchange string    `json:"exchange"`
+	Price    float64   `json:"price"`
+	Updated  time.Time `json:"updated"`
 }
 
 type PriceData struct {

@@ -56,6 +56,6 @@ func GetMessageCoinBase(addr string, priceChannel chan shared.PriceUpdate) {
 
 		// fmt.Printf("Coinbase Price:%s\n", coinbaseTrade.Price)
 		prc, _ := strconv.ParseFloat(coinbaseTrade.Price, 64)
-		priceChannel <- shared.PriceUpdate{Exchange: "Coinbase", Price: prc}
+		priceChannel <- shared.PriceUpdate{Exchange: "Coinbase", Price: prc, Updated: time.Now()}
 	}
 }

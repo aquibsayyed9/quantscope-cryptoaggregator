@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"github.com/gorilla/websocket"
 	"pricaggregator/shared"
+	"time"
 )
 
 type BidAsk struct {
@@ -80,7 +81,7 @@ func GetMessageKraken(addr string, priceChannel chan shared.PriceUpdate) (string
 			continue
 		}
 		prc := krakenData.Data[0].Last
-		priceChannel <- shared.PriceUpdate{Exchange: "Kraken", Price: prc}
+		priceChannel <- shared.PriceUpdate{Exchange: "Kraken", Price: prc, Updated: time.Now()}
 
 	}
 }
